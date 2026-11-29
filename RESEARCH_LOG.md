@@ -2,6 +2,16 @@
 
 Persistent, append-only. Newest entry at top. Status vocabulary and prohibitions: see INTEGRITY_POLICY.md.
 
+## 2026-11-29 — Cycle 18 (reciprocal-sum congruence proved, novelty none)
+
+- Candidate advanced: Giuga (reciprocal-sum congruence). Erdős–Straus not advanced; see `cycles/cycle-18/FEASIBILITY.md`. No heavy compute, formalisation or large infrastructure.
+- Claim G12 proved: for composite n >= 4, n is a Giuga number iff S(n) = sum_{p|n} n/p == 1 (mod n). Forward: Giuga implies squarefree (G1); modulo p only n/p survives and equals 1, so CRT lifts to mod n. Converse: S == 1 (mod p) rules out p^2 | n, forcing squarefreeness, then n/p == 1 (mod p). Claim G13 proved: for Giuga n, sum (n/p)^k == 1 (mod n) for every k >= 1, and sum f(n/p) == f(1) (mod n) for integer polynomials f with f(0)=0; same reduction. No converse for k >= 2 is asserted. Full proof in `cycles/cycle-18/VERIFICATION.md`.
+- Exact checks via `scripts/giuga_reciprocal_congruence_predicate.py` (Python 3.14.6, `int` only, exact trial division on the range and exact product checks on published factorisations): equivalence predicate on n=2..200000 (199999/199999, 0 failures), k=2 power-sum implication (199999/199999), polynomial f=t^2+t implication (199999/199999), prime-power control (199999/199999); first five published 5/5, all 13 published 13/13 checking both S and Q_2. Non-vacuous at 30, 858, 1722, 66198; primes excluded explicitly since S(p)=1 trivially. sympy 1.14.0 installed, unused. Outputs in `cycles/cycle-18/exact_probe_*.json` and `exact_probe_published_details.txt`.
+- Failed checks: the first equivalence probe omitted the composite restriction and reported 17984 failures, all primes (pi(200000) = 17984); the predicate was fixed and rerun from scratch with 0 failures before promotion. Four probe invocations also failed at redirection because `cycles/cycle-18/` did not yet exist; no arithmetic ran in those processes; the folder was created and all four probes rerun. Both failures are recorded in `cycles/cycle-18/`.
+- Literature: Wikipedia "Giuga number" oldid 1378676030, fetched 2026-11-29, states sum 1/p − prod 1/p in N and the Grau–Oller-Marcén arithmetic-derivative form n' = a n + 1 (n' = sum n/p for squarefree n); G12 is that classical criterion multiplied by n. Novelty: none. Primary papers not read.
+- Blind adversarial review: fresh subagent with claim/definition/domain/output only, no proof reasoning. Eight objections — five rebutted (non-squarefree, primes, n=1/n=4, k=0, odd Giuga), one accepted as a limit of finite evidence, two sustained on novelty (correctly; already none), zero sustained against correctness. The referee independently derived both directions of G12 and G13 for all k >= 1. Record in `cycles/cycle-18/ADVERSARIAL.md`. Verdict: correct, novelty none.
+- No new repo: the standing one-repo Giuga rule sends cycle 18 into `rajveersinh-is-dev/giuga-research`, and `INDEX.md` gains no new Giuga row; a snapshot is committed there. Conjecture status unchanged: open. No publication, submission or public release.
+
 ## 2026-11-29 — Standing rule change: one Giuga repo only, consolidation done
 
 - User instruction: merge all Giuga projects into one repo and delete the others. This overrides the per-cycle repo rule for Giuga only. All Erdős–Straus work remains in its single consolidated repo.

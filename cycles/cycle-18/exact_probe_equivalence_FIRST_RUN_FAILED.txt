@@ -1,0 +1,18 @@
+FAILED FIRST RUN - recorded before promotion, not used as evidence.
+
+Command:
+python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_reciprocal_congruence_predicate.py giuga_reciprocal_equivalence 2 200000
+
+Cause: the predicate compared is_giuga_condition(n) with the congruence for
+all n >= 2, but the claim is restricted to COMPOSITE n >= 4. A prime p has
+S(p) = p/p = 1, so S == 1 (mod p) holds trivially, while is_giuga_condition
+returns False for primes. All 17984 failures were primes (pi(200000) = 17984):
+n=2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, ...
+No composite failure occurred; the first 20 reported exceptions are primes.
+
+Full stdout of the failed run:
+{"end": 200000, "failed": 17984, "first_failures": [{"detail": "mismatch at n=2 (giuga=False, congruence=True)", "n": 2}, {"detail": "mismatch at n=3 (giuga=False, congruence=True)", "n": 3}, {"detail": "mismatch at n=5 (giuga=False, congruence=True)", "n": 5}, {"detail": "mismatch at n=7 (giuga=False, congruence=True)", "n": 7}, {"detail": "mismatch at n=11 (giuga=False, congruence=True)", "n": 11}, {"detail": "mismatch at n=13 (giuga=False, congruence=True)", "n": 13}, {"detail": "mismatch at n=17 (giuga=False, congruence=True)", "n": 17}, {"detail": "mismatch at n=19 (giuga=False, congruence=True)", "n": 19}, {"detail": "mismatch at n=23 (giuga=False, congruence=True)", "n": 23}, {"detail": "mismatch at n=29 (giuga=False, congruence=True)", "n": 29}, {"detail": "mismatch at n=31 (giuga=False, congruence=True)", "n": 31}, {"detail": "mismatch at n=37 (giuga=False, congruence=True)", "n": 37}, {"detail": "mismatch at n=41 (giuga=False, congruence=True)", "n": 41}, {"detail": "mismatch at n=43 (giuga=False, congruence=True)", "n": 43}, {"detail": "mismatch at n=47 (giuga=False, congruence=True)", "n": 47}, {"detail": "mismatch at n=53 (giuga=False, congruence=True)", "n": 53}, {"detail": "mismatch at n=59 (giuga=False, congruence=True)", "n": 59}, {"detail": "mismatch at n=61 (giuga=False, congruence=True)", "n": 61}, {"detail": "mismatch at n=67 (giuga=False, congruence=True)", "n": 67}, {"detail": "mismatch at n=71 (giuga=False, congruence=True)", "n": 71}], "passed": 182015, "predicate": "giuga_reciprocal_equivalence", "start": 2, "step": 1, "tested": 199999}
+
+Fix: restrict the predicate to composite n >= 4 (primes and n < 4 return True
+as outside the domain). Rerun from scratch: 199999 tested, 199999 passed,
+0 failed. The fix was made BEFORE any claim was promoted.
