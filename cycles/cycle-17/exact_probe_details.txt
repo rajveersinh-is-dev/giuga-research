@@ -1,0 +1,10 @@
+﻿range: 2..200000 even n
+even n with n%%4==2: 50000
+even Giuga numbers: [30, 858, 1722, 66198]
+number of (n, odd p) antecedent fires: 12
+fires: [(30, 3, 30, 30), (30, 5, 30, 30), (858, 3, 30, 30), (858, 11, 374, 374), (858, 13, 182, 182), (1722, 3, 30, 30), (1722, 7, 154, 154), (1722, 41, 1722, 1722), (66198, 3, 30, 30), (66198, 11, 374, 374), (66198, 17, 306, 306), (66198, 59, 10502, 10502)]
+even composite n with CRT class holding but NOT Giuga: []
+p=3: residue 30 modulo 36
+p=5: residue 30 modulo 100
+p=7: residue 154 modulo 196
+p=41: residue 1722 modulo 6724

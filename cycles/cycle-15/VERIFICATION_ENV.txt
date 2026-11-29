@@ -1,0 +1,8 @@
+Python 3.14.6
+SymPy 1.14.0 (installed, not used in the decision path)
+Arithmetic: Python int only, exact trial division; no floating point.
+Harness: .agents/skills/exact-verification/scripts/exact_probe.py
+Predicate: scripts/giuga_odd_cofactor_predicate.py
+Domains: n=2..200000 step 1 for both probes; odd composite n=3..200000 for the detail analysis.
+Outputs: exact_probe_engine.json, exact_probe_giuga_odd.json, exact_probe_details.json
+Failed run: first tee attempt failed because cycles/cycle-15 did not exist; no predicate ran; directory created and probes rerun from scratch.

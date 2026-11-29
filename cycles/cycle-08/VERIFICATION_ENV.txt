@@ -1,0 +1,6 @@
+Python 3.14.6
+No external factorisation library; scripts use Python int only
+exact_probe.py: .agents/skills/exact-verification/scripts/exact_probe.py
+Run date (UTC): 2026-11-29
+Literature: direct fetches of Wikipedia "Giuga number" and MathWorld "Giuga Number"
+Failed first probe run (ModuleNotFoundError) fixed and recorded in VERIFICATION.md

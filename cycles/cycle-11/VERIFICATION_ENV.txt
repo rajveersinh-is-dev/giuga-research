@@ -1,0 +1,7 @@
+Cycle 11 verification environment
+Python: 3.14.6
+sympy: 1.14.0 (installed; not used in any decision path)
+Exact arithmetic: Python int and fractions.Fraction
+Factorisation: exact trial division, scripts/giuga_predicates.py
+Probe harness: .agents/skills/exact-verification/scripts/exact_probe.py
+Run date: 2026-11-29 (UTC)

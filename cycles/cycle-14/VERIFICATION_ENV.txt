@@ -1,0 +1,38 @@
+Cycle 14 exact-verification environment
+Run date: 2026-11-29 (UTC)
+
+Python: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+sympy: 1.14.0 installed, but NOT used in any decision path (recorded for completeness only)
+Arithmetic: Python int only. No float in any decision path.
+Prime factorisation: exact trial division reused from scripts/giuga_predicates.py.
+Predicate file: scripts/giuga_prime_congruence_predicate.py
+Predicate file SHA256: C0EA1E6886CBE574702D24C4908DBC14283FCB1A40F3C83B3DFBC1CEC532BE0A
+Probe harness: .agents/skills/exact-verification/scripts/exact_probe.py
+Probe harness SHA256: F00AE47F2CC5E7D64960A8A6754DF1B2DDE7FA5989849DD3B7D1B0E4310404AA
+
+Commands run (from the agent folder):
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_prime_congruence_predicate.py congruence_implication 2 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_prime_congruence_predicate.py criterion_equivalence 4 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_prime_congruence_predicate.py even_two_adic_implication 2 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_prime_congruence_predicate.py three_adic_implication 2 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_prime_congruence_predicate.py size_all_primes_implication 2 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_prime_congruence_predicate.py known_giuga_congruence 0 4
+  python scripts/giuga_prime_congruence_predicate.py
+
+Outputs: cycles/cycle-14/exact_probe_congruence.json, exact_probe_criterion.json,
+exact_probe_two_adic.json, exact_probe_three_adic.json, exact_probe_size.json,
+exact_probe_known.json. Each reported failed = 0; no first failures.
+
+Domain justification:
+  - 2..200000 is a cheap finite cutoff containing four published Giuga numbers
+    (30, 858, 1722, 66198), so the implication checks are non-vacuous.
+  - 4..200000 is the squarefree-composite domain for the equivalence check;
+    non-squarefree composites and primes return vacuous passes and are not
+    counted as verified instances of the antecedent.
+  - k = 0..4 selects all five published Giuga numbers whose factorisations are
+    recorded in scripts/giuga_predicates.py; the fifth (2214408306) is beyond
+    the range of checks 1-5 but is still checked exactly.
+  - Neither cutoff is claimed as a universal proof. The universal claim is
+    established by the two-line algebra in VERIFICATION.md.
+
+No failed run occurred this cycle; no domain was narrowed after seeing a failure.

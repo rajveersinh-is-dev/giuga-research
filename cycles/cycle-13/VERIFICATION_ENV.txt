@@ -1,0 +1,29 @@
+Cycle 13 exact-verification environment
+Run date: 2026-11-29 (UTC)
+
+Python: 3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]
+sympy: 1.14.0 installed, but NOT used in any decision path (recorded for completeness only)
+Arithmetic: Python int and fractions.Fraction only. No float in any decision path.
+Prime factorisation: exact trial division reused from scripts/giuga_predicates.py.
+Predicate file: scripts/giuga_abundance_predicate.py
+Predicate file SHA256: 1AECB3A88098AF32858D23B0F748E42896EF437C054A8BA09C20C58FA0F9ADB3
+Probe harness: .agents/skills/exact-verification/scripts/exact_probe.py (skill "exact-verification")
+
+Commands run (from the agent folder):
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_abundance_predicate.py abundance_implication 2 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_abundance_predicate.py reciprocal_integer_implication 2 200000
+  python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_abundance_predicate.py known_giuga_abundance 0 4
+  python scripts/giuga_abundance_predicate.py
+
+Domain justification:
+  - 2..200000 is a cheap finite cutoff containing four published Giuga numbers
+    (30, 858, 1722, 66198), so the implication checks are non-vacuous and any
+    failure would be reported. Non-Giuga n return vacuous passes and are not
+    counted as verified instances of the antecedent.
+  - k = 0..4 selects all five published Giuga numbers whose factorisations are
+    recorded in scripts/giuga_predicates.py; the fifth (2214408306) is beyond
+    the range of check 1 but is still checked exactly.
+  - Neither cutoff is claimed as a universal proof. The universal claim is
+    established by the proof in VERIFICATION.md.
+
+No failed run occurred this cycle; no domain was narrowed after seeing a failure.

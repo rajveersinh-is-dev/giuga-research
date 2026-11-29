@@ -1,0 +1,5 @@
+Python 3.14.6
+No external factorisation library; scripts/giuga_predicates.py uses Python int only
+exact_probe.py: .agents/skills/exact-verification/scripts/exact_probe.py
+Run date (UTC): 2026-11-29
+Literature: direct fetch of Wikipedia "Giuga number"; web search not used this cycle

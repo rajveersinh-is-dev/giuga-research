@@ -1,0 +1,13 @@
+Cycle 16 verification environment
+Python 3.14.6 (C:/Python314/python.exe)
+SymPy 1.14.0 installed, not used in decision path
+Exact integers only (Python int); pow(i, phi, n) exact modular exponentiation; no float
+Harness: .agents/skills/exact-verification/scripts/exact_probe.py
+Predicate: scripts/giuga_power_sum_predicate.py
+
+Commands:
+python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_power_sum_predicate.py power_sum_congruence 2 2000
+python .agents/skills/exact-verification/scripts/exact_probe.py scripts/giuga_power_sum_predicate.py power_sum_forward 2 2000
+python cycles/cycle-16/probe_details.py
+
+Domain justification: [2,2000] is an arbitrary finite cutoff chosen so the O(n) direct modular summation stays cheap (about 2M pow calls). Non-composite n are out of domain because the claim is stated for composite n; primes satisfy the congruence without being Giuga, so including them would create false converse failures. The domain is evidence only, not a bound in the theorem.
