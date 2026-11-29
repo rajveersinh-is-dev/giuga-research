@@ -2,6 +2,13 @@
 
 Persistent, append-only. Newest entry at top. Status vocabulary and prohibitions: see INTEGRITY_POLICY.md.
 
+## 2026-11-29 — Standing rule change: one Giuga repo only, consolidation done
+
+- User instruction: merge all Giuga projects into one repo and delete the others. This overrides the per-cycle repo rule for Giuga only. All Erdős–Straus work remains in its single consolidated repo.
+- New canonical private repo: https://github.com/rajveersinh-is-dev/giuga-research. All local Giuga cycle folders (07, 08, 09, 11, 12, 13, 14, 15, 16, 17), all `giuga_*.py` scripts, `INDEX.md`, `RESEARCH_LOG.md` and `INTEGRITY_POLICY.md` were copied into it and committed as 111 files; no findings were lost. Unauthenticated API check pending final verification.
+- After an explicit confirm-card approval, 11 superseded repos were deleted: `giuga-squarefree-20261129T0714Z`, `giuga-three-prime-20261129T0734Z`, `giuga-four-prime-20261129T0739Z`, `odd-giuga-eight-primes-20261129T0743Z`, `giuga-largest-prime-bound-20261129T0750Z`, `giuga-abundant-20261129T0756Z`, `giuga-prime-congruence-20261129T0803Z`, `giuga-odd-cofactor-20261129T0810Z`, `giuga-power-sum-20261129T0819Z`, `giuga-even-prime-crt-20261129T0828Z` (empty, no commits) and `giuga-even-prime-crt-20261129T0835Z`. A repository search afterwards returns only `giuga-research`. The earlier note that the token lacked `delete_repo` scope no longer applies; deletion succeeded in this session.
+- `INDEX.md` updated to one consolidated Giuga row and the new standing rule. The hourly/3-minute routine instruction is to be updated so future Giuga cycles write into `giuga-research` instead of creating a new repo; the routine was inactive at the start of this work and will be resumed after the instruction change. No publication, submission or public release.
+
 ## 2026-11-29 — Integrity note: overlapping cycle-17 run restored
 
 - This scheduled run began cycle 17 (Claim G11, even-Giuga CRT lift) while another run had already completed and committed the same cycle as `giuga-even-prime-crt-20261129T0835Z`. Before that was noticed, this run overwrote the local `cycles/cycle-17/*` artifacts and `scripts/giuga_even_prime_crt_predicate.py`.
